@@ -16,6 +16,12 @@ const UserSchema = new mongoose.Schema({
             'Voeg een geldig emailadres toe'
         ]
     },
+    //Wachtwoord toevoegen voor inloggen
+    password: {
+        type: String,
+        required: [true, 'Voeg een wachtwoord toe'],
+        minlength: 6
+    },
     role: {
         type: String,
         enum: ['user', 'admin'],

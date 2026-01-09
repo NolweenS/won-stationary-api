@@ -43,6 +43,9 @@ app.use('/api/categories', categoryRoutes);
 //gebruik order routes
 app.use('/api/orders', orderRoutes);
 
+// index.html starten in public map
+app.use(express.static('public'));
+
 //Start de server
 app.listen(PORT, () => {
     console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);

@@ -2,16 +2,19 @@ const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/userController');
 
-// GET /api/users
+// Gebruiker laten inloggen
+router.post('/login', userController.login);
+
+// Alle gebruikers ophalen
 router.get('/', userController.getAllUsers);
 
-// POST /api/users
+// Nieuwe gebruiker aanmaken
 router.post('/', userController.createUser);
 
-// PUT /api/users/:id
+// Gebruiker gegevens aanpassen
 router.put('/:id', userController.updateUser);
 
-// DELETE /api/users/:id
+// Gebruiker verwijderen uit de database
 router.delete('/:id', userController.deleteUser);
 
 module.exports = router;
