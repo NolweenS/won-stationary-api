@@ -3,17 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WON-Stationary API Documentatie - Volledige CRUD</title>
+    <title>WON-Stationary API Documentatie</title>
     <style>
-        body { font-family: sans-serif; line-height: 1.6; color: #333; max-width: 950px; margin: 40px auto; padding: 0 20px; background-color: #f9f9f9; }
-        h1, h2, h3 { color: #444; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
-        .endpoint { background: #fff; border: 1px solid #ddd; padding: 15px; margin: 15px 0; border-left: 5px solid #007bff; border-radius: 4px; }
-        .method { font-weight: bold; text-transform: uppercase; margin-right: 10px; padding: 3px 8px; border-radius: 3px; color: white; display: inline-block; min-width: 75px; text-align: center; font-size: 0.8em; }
-        .get { background: #28a745; } .post { background: #ffc107; color: #333; } .put { background: #17a2b8; } .delete { background: #dc3545; }
-        code { background: #eee; padding: 2px 5px; font-family: monospace; font-size: 1.1em; }
-        pre { background: #333; color: #fff; padding: 15px; overflow-x: auto; font-size: 0.9em; border-radius: 5px; margin-top: 10px; }
-        .example-label { font-size: 0.85em; font-weight: bold; color: #666; margin-top: 10px; display: block; }
-        footer { margin-top: 40px; font-size: 0.9em; color: #777; text-align: center; }
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+        }
+        h1, h2, h3 {
+            color: #444;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        .endpoint {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .method {
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-right: 10px;
+        }
+        code {
+            background: #eee;
+            padding: 2px 5px;
+            font-family: monospace;
+        }
+        pre {
+            background: #333;
+            color: #fff;
+            padding: 15px;
+            overflow-x: auto;
+            font-size: 0.9em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #eee;
+        }
     </style>
 </head>
 <body>
@@ -25,73 +66,103 @@
     <section>
         <h2>1. Producten (Products)</h2>
         <div class="endpoint">
-            <p><span class="method get">GET</span> <code>/products</code> - Toon alle producten (Sorteer: <code>?sort=price</code>)</p>
-            <p><span class="method get">GET</span> <code>/products/:id</code> - Toon details van één specifiek product</p>
-            <p><span class="method post">POST</span> <code>/products</code> - Nieuw product toevoegen</p>
-            <span class="example-label">Voorbeeld Body (POST/PUT):</span>
+            <p><span class="method">GET</span> <code>/products</code> - Lijst van alle producten (Sorteer: <code>?sort=price</code>)</p>
+            <p><span class="method">GET</span> <code>/products/:id</code> - Toon specifiek product</p>
+            <p><span class="method">POST</span> <code>/products</code> - Nieuw product aanmaken</p>
+            <p><strong>Voorbeeld Body:</strong></p>
             <pre>{
   "name": "Luxe Vulpen",
+  "description": "Blauwe inkt pen",
   "price": 25.50,
-  "description": "Blauwe inkt, ergonomisch design",
   "category": "pennen",
   "stock": 100
 }</pre>
-            <p><span class="method put">PUT</span> <code>/products/:id</code> - Productgegevens bijwerken</p>
-            <p><span class="method delete">DELETE</span> <code>/products/:id</code> - Product verwijderen uit database</p>
+            <p><span class="method">PUT</span> <code>/products/:id</code> - Product bijwerken</p>
+            <p><span class="method">DELETE</span> <code>/products/:id</code> - Product verwijderen</p>
         </div>
     </section>
 
     <section>
-        <h2>2. Gebruikers & Authenticatie (Users)</h2>
+        <h2>2. Categorieën (Categories)</h2>
         <div class="endpoint">
-            <p><span class="method get">GET</span> <code>/users</code> - Lijst van alle gebruikers (Admin Only)</p>
-            <p><span class="method post">POST</span> <code>/users/login</code> - Inloggen voor JWT-token (Extra Feature)</p>
-            <span class="example-label">Voorbeeld Body (Login):</span>
+            <p><span class="method">GET</span> <code>/categories</code> - Lijst van alle categorieën</p>
+            <p><span class="method">POST</span> <code>/categories</code> - Nieuwe categorie aanmaken</p>
+            <p><strong>Voorbeeld Body:</strong></p>
             <pre>{
-  "email": "lisa.devries@testmail.com",
-  "password": "WachtwoordJanuari2026!"
+  "name": "Papierwaren",
+  "description": "Schriften, notitieblokken en printpapier"
 }</pre>
-            <p><span class="method post">POST</span> <code>/users</code> - Nieuwe gebruiker registreren</p>
-            <span class="example-label">Voorbeeld Body (Registratie):</span>
+            <p><span class="method">PUT</span> <code>/categories/:id</code> - Categorie bijwerken</p>
+            <p><span class="method">DELETE</span> <code>/categories/:id</code> - Categorie verwijderen</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Gebruikers & Auth (Users)</h2>
+        <div class="endpoint">
+            <p><span class="method">GET</span> <code>/users</code> - Lijst van alle gebruikers</p>
+            <p><span class="method">POST</span> <code>/users/login</code> - Inloggen voor een token</p>
+            <p><strong>Voorbeeld Body:</strong></p>
+            <pre>{ 
+  "email": "lisa.devries@testmail.com", 
+  "password": "WachtwoordJanuari2026!" 
+}</pre>
+            <p><span class="method">POST</span> <code>/users</code> - Nieuwe gebruiker registreren</p>
+            <p><strong>Voorbeeld Body:</strong></p>
             <pre>{
   "name": "Lisa de Vries",
   "email": "lisa.devries@testmail.com",
   "password": "WachtwoordJanuari2026!",
   "role": "user"
 }</pre>
-            <p><span class="method delete">DELETE</span> <code>/users/:id</code> - Gebruiker verwijderen</p>
+            <p><span class="method">DELETE</span> <code>/users/:id</code> - Gebruiker verwijderen</p>
         </div>
     </section>
 
     <section>
-        <h2>3. Bestellingen (Orders)</h2>
+        <h2>4. Bestellingen (Orders)</h2>
         <div class="endpoint">
-            <p><span class="method get">GET</span> <code>/orders</code> - Alle bestellingen bekijken</p>
-            <p><span class="method post">POST</span> <code>/orders</code> - Nieuwe bestelling plaatsen</p>
-            <span class="example-label">Voorbeeld Body (POST):</span>
+            <p><span class="method">GET</span> <code>/orders</code> - Alle bestellingen bekijken</p>
+            <p><span class="method">POST</span> <code>/orders</code> - Nieuwe bestelling plaatsen</p>
+            <p><strong>Voorbeeld Body:</strong></p>
             <pre>{
-  "orderItems": [{ "name": "Luxe Vulpen", "qty": 1, "price": 25.50, "product": "ID" }],
-  "shippingAddress": { "address": "Dorpstraat 5", "city": "Antwerpen", "postalCode": "2000", "country": "België" },
+  "orderItems": [
+    {
+      "name": "Luxe Vulpen", 
+      "qty": 1, 
+      "price": 25.50, 
+      "product": "PRODUCT_ID"
+    }
+  ],
+  "shippingAddress": {
+    "address": "Dorpstraat 5", 
+    "city": "Antwerpen",
+    "postalCode": "2000",
+    "country": "België"
+  },
   "paymentMethod": "PayPal",
   "totalPrice": 25.50,
-  "user": "ID_VAN_GEBRUIKER"
+  "user": "USER_ID"
 }</pre>
-            <p><span class="method delete">DELETE</span> <code>/orders/:id</code> - Bestelling annuleren/verwijderen</p>
+            <p><span class="method">DELETE</span> <code>/orders/:id</code> - Bestelling verwijderen</p>
         </div>
     </section>
 
     <section>
-        <h2>4. Categorieën (Categories)</h2>
-        <div class="endpoint">
-            <p><span class="method get">GET</span> <code>/categories</code> - Lijst van alle categorieën</p>
-            <p><span class="method post">POST</span> <code>/categories</code> - Nieuwe categorie toevoegen</p>
-            <p><span class="method put">PUT</span> <code>/categories/:id</code> - Categorie hernoemen</p>
-            <p><span class="method delete">DELETE</span> <code>/categories/:id</code> - Categorie verwijderen</p>
-        </div>
+        <h2>Status Codes</h2>
+        <table>
+            <tr><th>Code</th><th>Betekenis</th></tr>
+            <tr><td>200</td><td>Succesvol uitgevoerd</td></tr>
+            <tr><td>201</td><td>Succesvol aangemaakt</td></tr>
+            <tr><td>400</td><td>Foutieve aanvraag</td></tr>
+            <tr><td>401</td><td>Niet geautoriseerd</td></tr>
+            <tr><td>404</td><td>Niet gevonden</td></tr>
+            <tr><td>500</td><td>Server fout</td></tr>
+        </table>
     </section>
 
     <footer>
-        <p>&copy; 2026 WON-Stationary API | Inclusief JWT Authenticatie & Sortering</p>
+        <p>&copy; 2026 WON-Stationary API -JWT Authenticatie & Sortering</p>
     </footer>
 </body>
 </html>
