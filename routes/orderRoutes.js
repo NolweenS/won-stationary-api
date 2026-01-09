@@ -1,9 +1,18 @@
 const express = require('express');
 const router = express.Router();
-const { addOrderItems } = require('../controllers/orderController');
+const { 
+    addOrderItems, 
+    getOrders, 
+    deleteOrder 
+} = require('../controllers/orderController');
 
-//@desc   Maak een nieuwe bestelling aan
-//access  private maar momenteel is het open
+// Route voor het aanmaken van een order en het ophalen van alle orders
+router.route('/')
+    .post(addOrderItems)
+    .get(getOrders);
 
-router.route('/').post(addOrderItems);
+// Route voor het verwijderen van een specifieke order op basis van ID
+router.route('/:id')
+    .delete(deleteOrder);
+
 module.exports = router;
